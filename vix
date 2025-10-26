@@ -1,0 +1,29 @@
+#!/bin/bash
+if [ -z $1 ]
+then
+	echo "Missing argument"
+	echo -n "Filename? : "
+	read file
+else
+	file=$1
+fi
+if [[ $file =~ \.sh ]]
+then
+	echo "Have extension .sh"
+else
+	echo "Missing .sh"
+	echo -n "Do you want to add .sh extension? [y/n] : "
+	read answer
+	if [[ "$answer" == "y" ]]; then file=$file".sh"; echo "New name : $file"; fi
+fi
+if [ ! -e $file ]
+then
+	echo "Create file : $file"
+	touch $file
+fi
+if [ ! -x $file ]
+then
+	echo "Assign executable permission : $file"
+	chmod +x $file
+fi
+vi $file

@@ -1,0 +1,17 @@
+#!/bin/bash
+if [ -z $1 ]
+then
+	echo "Missing argument"
+	echo -n "Filename? : "
+	read file
+else
+	file=$1
+fi
+if [ ! -e $file ]
+then
+	echo "File not found : $file"
+	exit
+fi
+surfix=$(date +%Y%m%d-%H%M%S)
+cp -p $file $file-bk$surfix
+echo "Backed up file $file to $file-bk$surfix"
